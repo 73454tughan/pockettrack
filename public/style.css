@@ -1,0 +1,66 @@
+* { box-sizing:border-box }
+body { margin:0; color:#111; background:#008080; font:14px/1.4 Tahoma,Arial,sans-serif }
+.window,dialog,button {
+  background:#d4d0c8; border:2px solid; border-color:white #252525 #252525 white;
+  box-shadow:inset 1px 1px #e6e5df,inset -1px -1px #888;
+}
+.window { width:min(820px,96%); margin:5vh auto; padding:3px; box-shadow:3px 4px #004d4d }
+.window:has(#dashboard[hidden]) { max-width:490px; margin-top:12vh }
+header,section,.legend,footer,.banner,#login { display:flex; align-items:center; justify-content:space-between; gap:8px }
+header,dialog h2 { background:linear-gradient(90deg,#000080,#1084d0); color:white; padding:4px 7px; font-size:14px }
+main { padding:13px }
+.banner { background:#fff; justify-content:center; padding:14px 0; color:#000080; border:2px inset #eee; font-family:Verdana,sans-serif }
+.banner h1 { font:bold italic 34px Arial; letter-spacing:-2px }
+fieldset,article { margin:12px 0 0; padding:10px 12px 14px; border:2px groove #eee; min-width:0 }
+legend { color:#000064; padding:0 6px; font-weight:bold }
+p { margin:3px 0 10px }
+#error:not(:empty) { background:#ffffcc; color:#900; padding:6px; margin:5px }
+#error:empty { display:none }
+h1,h2,h3,small { font:bold 16px Tahoma,Arial,sans-serif; margin:0 }
+h3,small { font-size:14px; color:navy }
+button,input,select { color:black; font:14px Tahoma,Arial,sans-serif; border-radius:0; padding:4px 8px; max-width:100% }
+button { min-width:76px; cursor:pointer }
+button:active { border-style:inset; box-shadow:none }
+button:hover { background:#e6e5df }
+button:focus-visible { outline:1px dotted black; outline-offset:-5px }
+.primary { font-weight:bold }
+input,select,#list,#spent,progress { border:2px solid; border-color:#777 white white #777; background:white }
+label { display:block; min-width:0; flex:1 }
+label input,label select,#newKey { display:block; width:100%; margin-top:4px }
+#login { align-items:flex-end }
+#newKey { margin:10px 0 }
+#account h2 { margin-bottom:12px }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px }
+#spent { font:bold 26px 'Courier New',monospace; text-align:right; padding:5px; background:#efffd6; color:#14351c; margin:10px 0 }
+progress { display:block; width:100%; height:12px; appearance:none }
+progress::-webkit-progress-bar { background:white }
+progress::-webkit-progress-value { background:repeating-linear-gradient(90deg,navy 0 9px,white 9px 11px) }
+#meter { height:18px }
+.legend { margin:5px 0 1px; font-size:13px }
+.legend span { font-family:monospace }
+#balance { margin:9px 0 }
+#list { margin-top:8px; min-height:72px; line-height:2 }
+.row { display:grid; grid-template-columns:1fr 120px 66px 66px; padding:4px 7px; align-items:center; gap:6px; border-bottom:1px solid #ccc; line-height:1.35; text-align:right; font-variant-numeric:tabular-nums }
+.row:nth-child(even) { background:#edf2fa }
+.row div { text-align:left; overflow-wrap:anywhere; font-weight:bold }
+.row span { display:block; color:#444; font-size:12px; font-weight:normal }
+.row button { min-width:0; font-size:13px; padding:3px }
+footer { gap:3px; font-size:12px; margin:2px }
+footer span { border:1px inset white; padding:2px 6px }
+footer span:first-child { flex:1 }
+dialog { padding:3px; width:min(340px,94%); color:black }
+dialog::backdrop { background:#0003 }
+dialog label,dialog section { margin:12px }
+dialog section { justify-content:flex-end }
+@media(max-width:600px){
+  .grid { grid-template-columns:1fr; gap:0 }
+  main { padding:7px }
+  .window,.window:has(#dashboard[hidden]) { margin:12px auto }
+  .row { grid-template-columns:1fr 64px 64px }
+  .row div { grid-column:1/-1 }
+  .row button { min-height:32px }
+  section { flex-wrap:wrap }
+  .banner h1 { font-size:28px }
+  .banner { font-size:12px }
+  header { font-size:13px }
+}

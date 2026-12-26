@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketTrack · Monthly spending</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="window">
+<header><strong>▤ &nbsp;PocketTrack - Personal Expense Manager</strong><button hidden id="logout">Sign out</button></header>
+<p id="error" role="alert"></p>
+<main id="welcome">
+  <div class="banner">
+    <svg viewBox="0 0 32 32" width="72" height="72" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#000" d="M5 2h22v28H5z"/>
+      <path fill="#fff" d="M6 3h20v26H6z"/>
+      <path fill="#888" d="M7 4h19v25H7z"/>
+      <path fill="#ccc" d="M7 4h18v24H7z"/>
+      <path fill="#132d20" d="M8 5h16v7H8z"/>
+      <path fill="#bcf69c" d="M9 6h15v6H9z"/>
+      <path fill="#132d20" d="M18 10h1v1h-1zM20 7h3v4h-3z"/>
+      <path fill="#bcf69c" d="M21 8h1v2h-1z"/>
+      <path stroke="#333" stroke-width="3" stroke-dasharray="3 1" d="M9 16.5h15M9 20.5h15M9 24.5h15"/>
+      <path stroke="white" stroke-width="2" stroke-dasharray="3 1" d="M8 15h15M8 19h15M8 23h15"/>
+      <path fill="#e34128" d="M20 14h3v2h-3z"/>
+    </svg>
+    <div><h1>PocketTrack</h1>Personal Expense Manager</div>
+  </div>
+  <fieldset><legend>New user</legend>
+    <p>Create a private ledger to record purchases and set monthly budgets.</p>
+    <button class="primary" id="create">Create account...</button>
+  </fieldset>
+  <fieldset><legend>Existing user</legend>
+  <form id="login">
+    <label>Access key<input type="password" id="key" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+  </fieldset>
+</main>
+<main hidden id="account">
+  <h2>Save your access key</h2>
+  <p>This key is your password. Save it privately before continuing. Lost keys cannot be recovered.</p>
+  <input readonly aria-label="Your new key" id="newKey">
+  <button id="copy">Copy key</button> <button class="primary" id="start">Continue >></button>
+</main>
+<main hidden id="dashboard">
+  <section><h1>Monthly summary</h1><input aria-label="Month" type="month" id="month"></section>
+  <div class="grid">
+    <article class="dark">
+      <small>Total expenses</small>
+      <h2 id="spent"></h2>
+      <progress id="meter" aria-label="Budget used"></progress>
+      <p id="balance"></p>
+      <button id="budgetButton">Set budget</button>
+    </article>
+    <article><h3>Spending by category</h3><div id="chart"></div></article>
+  </div>
+  <section><h2>Expenses</h2><button class="primary" id="add">+ Add expense</button></section>
+  <article>
+    <select aria-label="Filter by category" id="filter"><option value="">All categories</option></select>
+    <div id="list"></div>
+  </article>
+</main>
+<footer><span>Course demo - use sample data only</span><span>PLN</span></footer>
+</div>
+<dialog id="editor">
+  <form id="expense">
+    <h2 id="heading"></h2>
+    <label>Title<input required id="title" maxlength="60" placeholder="Lunch"></label>
+    <label>Amount (PLN)<input required type="number" step=".01" min=".01" max="999999.99" id="amount"></label>
+    <label>Category<select id="category"></select></label>
+    <label>Date<input type="date" required id="day"></label>
+    <section><button type="button" class="cancel">Cancel</button><button class="primary">Save expense</button></section>
+  </form>
+</dialog>
+<dialog id="limit">
+  <form id="budget">
+    <h2>Monthly budget</h2>
+    <label>Limit (PLN)<input required type="number" step=".01" min=".01" max="999999.99" id="cap"></label>
+    <section><button type="button" class="cancel">Cancel</button><button class="primary">Save budget</button></section>
+  </form>
+</dialog>
+</body>
+</html>
