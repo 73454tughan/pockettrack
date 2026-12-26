@@ -26,6 +26,7 @@ if __name__ == '__main__':
     month = 'expenses?month=2026-12'
     call('GET', month, expected=401)
     call('GET', 'expenses?month=2026-13', a, expected=400)
+    call('GET', 'expenses?month=2026-14', a, expected=400)
     row = dict(title="Joe's lunch", category='Food', day='2026-12-24', cents=1250)
     for invalid in [dict(cents=-1), dict(cents=1.2), dict(day='2026-02-30'), dict(title=' '), dict(category='Bad')]:
         call('POST', 'expenses', a, row | invalid, 400)
